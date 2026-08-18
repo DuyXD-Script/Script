@@ -1,6 +1,7 @@
 -- =====================================================================
--- VINYSOUA MAKER v11
--- UI ngang + draggable + slider mượt MAX 150
+-- VINYSOUA MAKER v12
+-- UI ngang + draggable + slider max 150
+-- Nút tròn V màu tím để ẩn / hiện GUI
 -- =====================================================================
 
 local Players = game:GetService("Players")
@@ -21,47 +22,80 @@ gui.Name = "SkyBaseUI"
 gui.ResetOnSpawn = false
 gui.Parent = LocalPlayer:WaitForChild("PlayerGui")
 
--- Main UI bar
+-- =========================================================
+-- MAIN UI
+-- =========================================================
+
 local bar = Instance.new("Frame")
 bar.Size = UDim2.new(0, 420, 0, 140)
 bar.Position = UDim2.new(0.5, -210, 0.2, 0)
 bar.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
-bar.Parent = gui
+bar.BorderSizePixel = 0
 bar.Active = true
+bar.Parent = gui
 
--- Header
-local header = Instance.new("TextLabel", bar)
+-- Bo góc
+local barCorner = Instance.new("UICorner")
+barCorner.CornerRadius = UDim.new(0, 8)
+barCorner.Parent = bar
+
+-- =========================================================
+-- HEADER
+-- =========================================================
+
+local header = Instance.new("TextLabel")
 header.Size = UDim2.new(1, 0, 0, 25)
 header.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
 header.Text = "VINYSOUA MAKER"
 header.Font = Enum.Font.SourceSansBold
 header.TextSize = 20
 header.TextColor3 = Color3.fromRGB(255, 255, 255)
+header.Parent = bar
 
--- Slider container
-local sliderFrame = Instance.new("Frame", bar)
+local headerCorner = Instance.new("UICorner")
+headerCorner.CornerRadius = UDim.new(0, 8)
+headerCorner.Parent = header
+
+-- =========================================================
+-- SLIDER
+-- =========================================================
+
+local sliderFrame = Instance.new("Frame")
 sliderFrame.Size = UDim2.new(0, 280, 0, 10)
 sliderFrame.Position = UDim2.new(0, 20, 0, 50)
 sliderFrame.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
+sliderFrame.BorderSizePixel = 0
 sliderFrame.Active = true
+sliderFrame.Parent = bar
 
--- Slider fill
-local sliderFill = Instance.new("Frame", sliderFrame)
+local sliderCorner = Instance.new("UICorner")
+sliderCorner.CornerRadius = UDim.new(1, 0)
+sliderCorner.Parent = sliderFrame
+
+local sliderFill = Instance.new("Frame")
 sliderFill.Size = UDim2.new(0, 0, 1, 0)
 sliderFill.BackgroundColor3 = Color3.fromRGB(0, 200, 100)
+sliderFill.BorderSizePixel = 0
+sliderFill.Parent = sliderFrame
 
--- Slider button
-local sliderButton = Instance.new("TextButton", sliderFrame)
+local fillCorner = Instance.new("UICorner")
+fillCorner.CornerRadius = UDim.new(1, 0)
+fillCorner.Parent = sliderFill
+
+local sliderButton = Instance.new("TextButton")
 sliderButton.Size = UDim2.new(0, 16, 0, 16)
 sliderButton.Position = UDim2.new(0, -8, 0.5, -8)
 sliderButton.BackgroundColor3 = Color3.fromRGB(200, 200, 200)
 sliderButton.Text = ""
 sliderButton.AutoButtonColor = false
+sliderButton.Parent = sliderFrame
 
-Instance.new("UICorner", sliderButton).CornerRadius = UDim.new(1, 0)
+local sliderButtonCorner = Instance.new("UICorner")
+sliderButtonCorner.CornerRadius = UDim.new(1, 0)
+sliderButtonCorner.Parent = sliderButton
 
--- Slider value label
-local sliderValueLabel = Instance.new("TextLabel", bar)
+-- Giá trị slider
+local sliderValueLabel = Instance.new("TextLabel")
 sliderValueLabel.Size = UDim2.new(0, 100, 0, 20)
 sliderValueLabel.Position = UDim2.new(0, 320, 0, 45)
 sliderValueLabel.BackgroundTransparency = 1
@@ -69,33 +103,69 @@ sliderValueLabel.Text = "0"
 sliderValueLabel.Font = Enum.Font.SourceSans
 sliderValueLabel.TextSize = 16
 sliderValueLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+sliderValueLabel.Parent = bar
 
--- Add button
-local addButton = Instance.new("TextButton", bar)
+-- =========================================================
+-- BUTTONS
+-- =========================================================
+
+local addButton = Instance.new("TextButton")
 addButton.Size = UDim2.new(0, 120, 0, 25)
 addButton.Position = UDim2.new(0, 70, 0, 95)
 addButton.Text = "⚓ Add"
 addButton.BackgroundColor3 = Color3.fromRGB(0, 170, 80)
 addButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+addButton.Font = Enum.Font.SourceSansBold
+addButton.TextSize = 16
+addButton.Parent = bar
 
--- Remove button
-local removeButton = Instance.new("TextButton", bar)
+local addCorner = Instance.new("UICorner")
+addCorner.CornerRadius = UDim.new(0, 5)
+addCorner.Parent = addButton
+
+local removeButton = Instance.new("TextButton")
 removeButton.Size = UDim2.new(0, 120, 0, 25)
 removeButton.Position = UDim2.new(0, 210, 0, 95)
 removeButton.Text = "✂ Remove"
 removeButton.BackgroundColor3 = Color3.fromRGB(170, 60, 60)
 removeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+removeButton.Font = Enum.Font.SourceSansBold
+removeButton.TextSize = 16
+removeButton.Parent = bar
 
--- Toggle button
-local toggle = Instance.new("TextButton", gui)
-toggle.Size = UDim2.new(0, 30, 0, 30)
-toggle.Position = UDim2.new(1, -40, 1, -40)
-toggle.Text = "≡"
-toggle.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+local removeCorner = Instance.new("UICorner")
+removeCorner.CornerRadius = UDim.new(0, 5)
+removeCorner.Parent = removeButton
+
+-- =========================================================
+-- NÚT TRÒN V MÀU TÍM
+-- =========================================================
+
+local toggle = Instance.new("TextButton")
+toggle.Name = "ToggleButton"
+toggle.Size = UDim2.new(0, 45, 0, 45)
+toggle.Position = UDim2.new(1, -60, 1, -60)
+toggle.BackgroundColor3 = Color3.fromRGB(140, 60, 220)
+toggle.Text = "V"
 toggle.TextColor3 = Color3.fromRGB(255, 255, 255)
+toggle.Font = Enum.Font.SourceSansBold
+toggle.TextSize = 24
+toggle.AutoButtonColor = true
+toggle.Parent = gui
 
+local toggleCorner = Instance.new("UICorner")
+toggleCorner.CornerRadius = UDim.new(1, 0)
+toggleCorner.Parent = toggle
+
+-- Ẩn / hiện GUI
 toggle.MouseButton1Click:Connect(function()
     bar.Visible = not bar.Visible
+
+    if bar.Visible then
+        toggle.Text = "V"
+    else
+        toggle.Text = "V"
+    end
 end)
 
 -- =========================================================
@@ -153,11 +223,13 @@ local sliderValue = 0
 local function getFootPart()
 
     local char = LocalPlayer.Character
+
     if not char then
         return nil
     end
 
     local root = char:FindFirstChild("HumanoidRootPart")
+
     if not root then
         return nil
     end
@@ -167,9 +239,7 @@ local function getFootPart()
         Vector3.new(0, -5, 0)
     )
 
-    local part = workspace:FindPartOnRay(ray, char)
-
-    return part
+    return workspace:FindPartOnRay(ray, char)
 end
 
 local function ensureHighlight(part)
@@ -177,7 +247,6 @@ local function ensureHighlight(part)
     if not part:FindFirstChild("PersistentHighlight") then
 
         local h = Instance.new("Highlight")
-
         h.Name = "PersistentHighlight"
         h.FillColor = Color3.fromRGB(0, 255, 0)
         h.FillTransparency = 0.3
@@ -208,7 +277,6 @@ addButton.MouseButton1Click:Connect(function()
     if part and not targets[part] then
 
         targets[part] = true
-
         ensureHighlight(part)
 
     end
@@ -225,7 +293,6 @@ removeButton.MouseButton1Click:Connect(function()
     if part and targets[part] then
 
         targets[part] = nil
-
         removeHighlight(part)
 
     end
@@ -269,7 +336,6 @@ local function updateSliderAt(x)
 
     sliderValueLabel.Text = tostring(sliderValue)
 
-    -- Resize tất cả block đã Add
     for part in pairs(targets) do
 
         if part and part:IsA("BasePart") then
@@ -284,38 +350,31 @@ local function updateSliderAt(x)
     end
 end
 
--- Click nút slider
 sliderButton.MouseButton1Down:Connect(function()
-
     draggingSlider = true
-
 end)
 
--- Click trực tiếp vào thanh slider
 sliderFrame.InputBegan:Connect(function(input)
 
     if input.UserInputType == Enum.UserInputType.MouseButton1
         or input.UserInputType == Enum.UserInputType.Touch then
 
-        local position = input.Position
-
-        updateSliderAt(position.X)
-
+        updateSliderAt(input.Position.X)
         draggingSlider = true
+
     end
 end)
 
--- Thả chuột / touch
 UserInputService.InputEnded:Connect(function(input)
 
     if input.UserInputType == Enum.UserInputType.MouseButton1
         or input.UserInputType == Enum.UserInputType.Touch then
 
         draggingSlider = false
+
     end
 end)
 
--- Kéo slider
 UserInputService.InputChanged:Connect(function(input)
 
     if draggingSlider and (
@@ -323,8 +382,7 @@ UserInputService.InputChanged:Connect(function(input)
         or input.UserInputType == Enum.UserInputType.Touch
     ) then
 
-        local position = input.Position
+        updateSliderAt(input.Position.X)
 
-        updateSliderAt(position.X)
     end
 end)
